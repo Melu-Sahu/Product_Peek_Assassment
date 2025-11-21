@@ -1,0 +1,437 @@
+:root {
+    --primary: #3b82f6;
+    --bg: #f3f4f6;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --border: #e5e7eb;
+    --header-height: 60px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    height: auto;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+/* ==  mobile layout   ==== */
+.layout {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    height: auto;
+    padding-bottom: 30px;
+}
+
+/* sidebar on top for mobile */
+.sidebar {
+    width: 100%;
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-sizing: border-box;
+    height: auto;
+    overflow-y: visible;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* content area for mobile */
+.content-area {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    overflow: visible;
+}
+
+.results-header {
+    padding: 0 0 15px 0;
+    border-bottom: none;
+    font-size: 1.1rem;
+}
+
+/* The grid on mobile */
+.scrollable-grid {
+    overflow-y: visible;
+    padding: 0;
+    display: grid;
+    /* Allows 2 columns on most phones, 1 on very small ones */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+}
+
+/* Pagination on Mobile */
+.pagination-container {
+    padding: 30px 0 10px;
+    border-top: none;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* Allow wrapping on small screens */
+    gap: 8px;
+}
+
+
+/* === DESKTOP LAYOUT (Media Query > 900px) breakpoint to 900px for better tablet view ===== */
+@media (min-width: 900px) {
+    body {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .app-container {
+        height: 100vh;
+        padding: 0 25px;
+    }
+
+    header {
+        margin-bottom: 0;
+    }
+
+    .layout {
+        flex-direction: row;
+        gap: 30px;
+        /* Calculate exact remaining height */
+        height: calc(100vh - var(--header-height) - 25px);
+        padding-bottom: 25px;
+    }
+
+    .sidebar {
+        width: 280px;
+        flex-shrink: 0;
+        height: 100%;
+        overflow-y: auto;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: none;
+    }
+
+    .content-area {
+        flex-grow: 1;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .results-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid var(--border);
+        background: var(--card-bg);
+        font-size: 1rem;
+    }
+
+    .scrollable-grid {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 25px;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 25px;
+        align-content: start;
+    }
+
+    .pagination-container {
+        padding: 20px;
+        border-top: 1px solid var(--border);
+        background: white;
+        flex-shrink: 0;
+        gap: 5px;
+    }
+}
+
+
+/* =========    Shared elements styles like Forms, Cards, Buttons ======== */
+
+/* Form & Inputs */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    background-color: #fff;
+    appearance: none;
+}
+
+/* Add a custom arrow for select boxes */
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.price-inputs {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+    display: block;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+    width: 100%;
+    padding: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+}
+
+.btn-secondary {
+    background: white;
+    border: 2px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background-color: #f9fafb;
+    border-color: #d1d5db;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+@media (min-width: 900px) {
+    .card {
+        height: 340px;
+    }
+
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card.no-stock {
+    opacity: 0.7;
+}
+
+.card-img {
+    height: 180px;
+    background: #f3f4f6;
+    position: relative;
+    flex-shrink: 0;
+}
+
+@media (min-width: 900px) {
+    .card-img {
+        height: 170px;
+    }
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ef4444;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75em;
+    font-weight: 700;
+}
+
+.category {
+    color: #6b7280;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.card h3 {
+    margin: 8px 0 15px;
+    font-size: 1.1em;
+    line-height: 1.4;
+}
+
+.prices {
+    margin-top: auto;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #9ca3af;
+    font-size: 0.9em;
+    margin-right: 8px;
+    font-weight: 400;
+}
+
+.new-price {
+    font-weight: 700;
+}
+
+.stock {
+    font-size: 0.85em;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.stock.green {
+    color: #10b981;
+}
+
+.stock.red {
+    color: #ef4444;
+}
+
+/* Pagination Buttons */
+.pagination-container button {
+    padding: 10px 16px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.2s;
+}
+
+.pagination-container button:hover {
+    border-color: #d1d5db;
+}
+
+.pagination-container button.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #6b7280;
+    font-size: 1.2rem;
+}
+
+/* Add margin to container so handles don't get cut off */
+#priceSlider {
+    margin: 25px 12px;
+}
+
+.noUi-target {
+    border: none;
+    box-shadow: none;
+    background: #e5e7eb;
+    border-radius: 10px;
+}
+
+.noUi-connect {
+    background: var(--primary);
+}
+
+.noUi-horizontal {
+    height: 8px;
+}
+
+/* Larger, more tappable handles */
+.noUi-handle {
+    cursor: grab;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    border: 3px solid white;
+    background: var(--primary);
+    width: 28px !important;
+    height: 28px !important;
+    top: -10px !important;
+    right: -14px !important;
+    transition: transform 0.1s;
+}
+
+.noUi-handle:active {
+    transform: scale(1.1);
+}
+
+.noUi-handle::before,
+.noUi-handle::after {
+    display: none;
+}
